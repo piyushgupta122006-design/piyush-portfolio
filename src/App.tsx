@@ -1,11 +1,11 @@
 import React from 'react';
 import { IntroPreloader } from './components/ui/intro-preloader';
-import { ScrollExpandHero } from './components/sections/ScrollExpandHero';
-import StatementSection from './components/sections/StatementSection';
-import TechStackSection from './components/sections/TechStackSection';
-import EthosSection from './components/sections/EthosSection';
+import SwarmParticles from './components/ui/SwarmParticles';
+import Hero from './components/Hero';
+import AboutSection from './components/sections/AboutSection';
 import ProjectsSection from './components/sections/ProjectsSection';
-import StatsBentoSection from './components/sections/StatsBentoSection';
+import JourneySection from './components/sections/JourneySection';
+import TechLabSection from './components/sections/TechLabSection';
 import ContactSection from './components/sections/ContactSection';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 
@@ -16,13 +16,13 @@ export const App: React.FC = () => {
   return (
     <>
       <IntroPreloader />
-      <main className="w-full min-h-screen bg-black text-cream selection:bg-cream selection:text-black">
-        <ScrollExpandHero />
-        <StatementSection />
-        <TechStackSection />
-        <EthosSection />
+      <SwarmParticles />
+      <main className="relative z-10 w-full min-h-screen bg-transparent text-[#F4F4F5] selection:bg-[#FF6B00] selection:text-[#07080A]">
+        <Hero />
+        <AboutSection />
         <ProjectsSection />
-        <StatsBentoSection />
+        <JourneySection />
+        <TechLabSection />
         <ContactSection />
       </main>
     </>

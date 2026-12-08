@@ -1,107 +1,74 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Terminal,
-  Zap,
-  ShieldCheck,
-  Cpu,
   ArrowUpRight,
   ChevronRight,
-  ExternalLink,
-  Code2,
+  Compass,
+  Mail,
   X,
-  FileCode,
-  Sparkles,
-  Layers,
+  MapPin,
+  Cpu,
+  ShieldCheck,
 } from 'lucide-react';
+import { PROFILE } from '../data/portfolio';
+import LanyardCard from './ui/LanyardCard';
 
 const navItems = [
-  { name: 'Story', href: '#statement' },
-  { name: 'Stack', href: '#tech-stack' },
-  { name: 'Ethos', href: '#ethos' },
-  { name: 'Work', href: '#projects' },
+  { name: 'Home', href: '#hero-main' },
+  { name: 'About', href: '#about' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Journey', href: '#journey' },
+  { name: 'Skills', href: '#skills' },
   { name: 'Contact', href: '#contact' },
-];
-
-const socialItems = [
-  { name: 'GitHub', href: 'https://github.com/piyushgupta122006-design' },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/piyush-gupta-377694335/' },
-  { name: 'Email', href: 'mailto:piyushgupta122006@gmail.com' },
 ];
 
 export const Hero: React.FC = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'flashcrush' | 'terminal'>('flashcrush');
-  const [selectedTool, setSelectedTool] = useState<string>('compression');
-  const [terminalLogIndex, setTerminalLogIndex] = useState<number>(0);
 
-  // Lock scroll when mobile drawer is open
   useEffect(() => {
-    if (isDrawerOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = isDrawerOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
   }, [isDrawerOpen]);
 
-  const terminalCommands = [
-    {
-      cmd: '$ wasm-pack build --target web --release',
-      output: '✓ [Wasm Engine] FlashCrush Core v2.4 compiled (SIMD enabled, 0ms server upload latency)',
-    },
-    {
-      cmd: '$ cat engineer.json',
-      output: '{\n  "name": "Piyush Gupta",\n  "education": "BSc CS (SYCS) @ BNN College",\n  "focus": ["On-Device AI", "Client-Side Wasm", "Zero-Bloat Web Systems"],\n  "status": "Ready for high-impact production roles"\n}',
-    },
-    {
-      cmd: '$ node --test benchmark-onnx.js',
-      output: '✓ ONNX Local Vision Runtime initialized in 14ms. Zero data leaves browser.',
-    },
-  ];
-
   return (
     <section
       id="hero-main"
-      className="relative min-h-screen w-full overflow-hidden bg-[#07080A] text-[#F4F4F5] font-hn select-none flex flex-col justify-between pt-24 pb-12 px-6 sm:px-12 lg:px-16"
+      className="relative min-h-screen w-full overflow-x-clip bg-transparent text-[#F4F4F5] font-hn flex flex-col justify-between pt-24 pb-10 px-6 sm:px-12 lg:px-16"
     >
-      {/* 1. Ambient Background Grid & Solar Amber Glows */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        {/* Subtle grid pattern */}
+      {/* Subtle Ambient Background & Solar Amber Lighting */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.04]"
           style={{
-            backgroundImage: `radial-gradient(#F4F4F5 1px, transparent 1px)`,
+            backgroundImage: 'radial-gradient(#F4F4F5 1px, transparent 1px)',
             backgroundSize: '32px 32px',
           }}
         />
-        {/* Rich Solar Amber radial flare behind right-hand window */}
-        <div className="absolute top-[15%] right-[5%] w-[450px] sm:w-[600px] h-[450px] sm:h-[600px] bg-gradient-to-br from-[#FF6B00]/15 via-[#F59E0B]/5 to-transparent rounded-full blur-[120px]" />
-        {/* Deep ambient glow bottom left */}
-        <div className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-[#FF6B00]/8 rounded-full blur-[100px]" />
+        <div className="absolute top-[12%] right-[4%] w-[420px] sm:w-[580px] h-[420px] sm:h-[580px] bg-gradient-to-br from-[#FF6B00]/18 via-[#F59E0B]/6 to-transparent rounded-full blur-[130px]" />
+        <div className="absolute bottom-[-8%] left-[-6%] w-[360px] h-[360px] bg-[#FF6B00]/10 rounded-full blur-[110px]" />
       </div>
 
-      {/* 2. Top Navigation Header */}
-      <header className="absolute inset-x-0 top-0 z-40 flex items-center justify-between px-6 py-6 sm:px-12 lg:px-16 border-b border-white/[0.06] bg-[#07080A]/80 backdrop-blur-md">
-        {/* Brand Logo & Status Beacon */}
-        <a href="#" className="flex items-center gap-3 group">
+      {/* Fixed Glass Navigation Bar */}
+      <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between px-6 py-4 sm:px-12 lg:px-16 border-b border-white/[0.08] bg-[#07080A]/80 backdrop-blur-xl">
+        {/* Brand Logo: piyush.dev */}
+        <a href="#hero-main" className="flex items-center gap-3 group">
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6B00] opacity-75" />
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FF6B00]" />
           </span>
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold tracking-wide text-white group-hover:text-[#FF6B00] transition-colors">
-              Piyush Gupta
+          <div className="flex items-center gap-2">
+            <span className="text-sm sm:text-base font-bold tracking-tight text-white group-hover:text-[#FF6B00] transition-colors font-mono">
+              {PROFILE.brand}
             </span>
-            <span className="text-[10px] font-mono text-zinc-400 tracking-wider">
-              SYS.DEV // 2026
+            <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-[#14151C] border border-white/10 text-[10px] font-mono text-zinc-400">
+              SYCS
             </span>
           </div>
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-zinc-300">
+        <nav className="hidden md:flex items-center gap-7 text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-300">
           {navItems.map((item) => (
             <a
               key={item.name}
@@ -113,29 +80,22 @@ export const Hero: React.FC = () => {
           ))}
         </nav>
 
-        {/* Action Button & Social Links */}
+        {/* Right Primary CTA */}
         <div className="hidden md:flex items-center gap-4">
           <a
-            href="https://github.com/piyushgupta122006-design"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-mono text-zinc-400 hover:text-white transition-colors"
-          >
-            GitHub ↗
-          </a>
-          <a
             href="#contact"
-            className="px-4 py-2 rounded-full text-xs font-medium bg-[#FF6B00] text-black hover:bg-[#FFA043] transition-all duration-200 shadow-[0_0_20px_rgba(255,107,0,0.3)] hover:shadow-[0_0_30px_rgba(255,107,0,0.5)]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-[#FF6B00] text-black hover:bg-[#FFA043] transition-all duration-200 shadow-[0_0_20px_rgba(255,107,0,0.3)] hover:shadow-[0_0_28px_rgba(255,107,0,0.5)]"
           >
-            Connect
+            <span>Get In Touch</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
         {/* Mobile Drawer Trigger */}
         <button
           type="button"
-          aria-label={isDrawerOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setIsDrawerOpen(!isDrawerOpen)}
+          aria-label={isDrawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => setIsDrawerOpen((prev) => !prev)}
           className="md:hidden relative z-50 flex items-center justify-center h-10 w-10 text-white focus:outline-none"
         >
           <div className="flex flex-col justify-between h-3.5 w-5">
@@ -158,284 +118,128 @@ export const Hero: React.FC = () => {
         </button>
       </header>
 
-      {/* 3. Main Asymmetric Hero Grid */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center my-auto pt-6 lg:pt-8">
-        {/* Left Column (60% on desktop) - Editorial Persona & Core Value */}
+      {/* Main Asymmetric Hero Grid */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center my-auto pt-8 lg:pt-12">
+        {/* Left Column: Headline, Positioning & 3 Action CTAs */}
         <div className="lg:col-span-7 flex flex-col items-start gap-6 text-left">
-          {/* Live Availability Pill */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#14151C] border border-[#FF6B00]/25 text-xs font-mono text-zinc-300 shadow-[0_2px_12px_rgba(255,107,0,0.08)]">
+          <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#14151C]/90 border border-[#FF6B00]/30 text-xs font-mono text-zinc-300 shadow-[0_2px_15px_rgba(255,107,0,0.1)]">
             <span className="h-2 w-2 rounded-full bg-[#FF6B00] animate-pulse" />
-            <span className="text-zinc-200">Open for High-Impact Software Roles</span>
+            <span className="text-zinc-100">Open for SWE &amp; AI Systems Roles</span>
             <span className="text-zinc-500">•</span>
-            <span className="text-[#F59E0B]">Mumbai, IN</span>
+            <span className="text-[#FFA043]">{PROFILE.shortLocation}</span>
           </div>
 
-          {/* Main Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-light tracking-[-0.04em] leading-[1.05] text-white">
-            Architecting <br />
-            <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B00] via-[#FFA043] to-[#F59E0B]">
-              Zero-Latency Systems
-            </span> <br />
-            &amp; On-Device AI.
-          </h1>
+          <div className="flex flex-col gap-2">
+            <span className="text-xs font-mono uppercase tracking-[0.28em] text-zinc-400">
+              {PROFILE.degree} • {PROFILE.college}
+            </span>
+            <h1 className="text-5xl sm:text-7xl lg:text-[5.25rem] font-black uppercase tracking-[-0.04em] leading-[0.95] text-white">
+              PIYUSH <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B00] via-[#FFA043] to-[#F59E0B]">
+                GUPTA.
+              </span>
+            </h1>
+          </div>
 
-          {/* Persona Statement */}
           <p className="max-w-xl text-base sm:text-lg font-light text-zinc-300 leading-relaxed">
-            I am <strong className="font-semibold text-white">Piyush Gupta</strong>, an undergraduate Computer Science engineer (BNN College, SYCS) crafting high-performance client-side WebAssembly runtimes, private AI workflows, and resilient full-stack platforms.
+            Computer Science builder from <strong className="font-medium text-white">Bhiwandi, Maharashtra</strong> crafting zero-latency <strong className="font-medium text-[#FFA043]">WebAssembly</strong> utilities, full-stack academic platforms, and desktop AI telemetry tools.
           </p>
 
-          {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          {/* 3 Video-Style Action Pills */}
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF6B00] text-black text-sm font-semibold hover:bg-[#FFA043] transition-all duration-200 shadow-[0_0_25px_rgba(255,107,0,0.35)] hover:translate-y-[-1px]"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF6B00] text-black text-xs sm:text-sm font-mono font-bold uppercase tracking-wider hover:bg-[#FFA043] transition-all duration-200 shadow-[0_0_25px_rgba(255,107,0,0.35)] hover:-translate-y-0.5"
             >
               <span>Explore Projects</span>
               <ChevronRight className="w-4 h-4" />
             </a>
 
             <a
-              href="https://piyush-flash-crush-files.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#14151C] border border-white/10 hover:border-[#FF6B00]/40 text-sm font-medium text-white hover:text-[#FFA043] transition-all duration-200 hover:bg-[#1C1E26]"
+              href="#journey"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#14151C]/90 border border-white/15 hover:border-[#FF6B00]/50 text-xs sm:text-sm font-mono uppercase tracking-wider text-zinc-100 hover:text-[#FFA043] transition-all duration-200 hover:bg-[#1C1E26]"
             >
-              <span>Launch FlashCrush</span>
-              <ArrowUpRight className="w-4 h-4 text-[#FF6B00]" />
+              <Compass className="w-4 h-4 text-[#FF6B00]" />
+              <span>View Developer Journey</span>
+            </a>
+
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#14151C]/90 border border-white/15 hover:border-white/35 text-xs sm:text-sm font-mono uppercase tracking-wider text-zinc-200 hover:text-white transition-all duration-200"
+            >
+              <Mail className="w-4 h-4 text-zinc-400" />
+              <span>Initialize Contact</span>
             </a>
           </div>
 
-          {/* Key Specs Micro-Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/[0.08] w-full text-xs font-mono">
-            <div className="flex flex-col gap-0.5">
-              <span className="text-zinc-400">Architecture</span>
-              <span className="text-white font-medium">100% Client-Side</span>
+          {/* Telemetry Highlight Micro-Bar */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-5 mt-1 border-t border-white/[0.08] w-full text-xs font-mono">
+            <div className="flex items-center gap-2.5">
+              <ShieldCheck className="w-4 h-4 text-[#FF6B00] flex-shrink-0" />
+              <div className="flex flex-col">
+                <span className="text-zinc-500 text-[10px] uppercase">FlashCrush</span>
+                <span className="text-white font-semibold">29 Client Wasm Tools</span>
+              </div>
             </div>
-            <div className="flex flex-col gap-0.5">
-              <span className="text-zinc-400">Core Runtime</span>
-              <span className="text-[#FF6B00] font-medium">WebAssembly (Wasm)</span>
+            <div className="flex items-center gap-2.5">
+              <Cpu className="w-4 h-4 text-[#38BDF8] flex-shrink-0" />
+              <div className="flex flex-col">
+                <span className="text-zinc-500 text-[10px] uppercase">Kairo AI (In Dev)</span>
+                <span className="text-white font-semibold">Python 77.8% Telemetry</span>
+              </div>
             </div>
-            <div className="flex flex-col gap-0.5">
-              <span className="text-zinc-400">AI Engine</span>
-              <span className="text-white font-medium">ONNX &amp; Gemini</span>
-            </div>
-            <div className="flex flex-col gap-0.5">
-              <span className="text-zinc-400">Frontend Core</span>
-              <span className="text-white font-medium">React 19 &amp; Vite</span>
+            <div className="flex items-center gap-2.5 col-span-2 sm:col-span-1">
+              <MapPin className="w-4 h-4 text-[#10B981] flex-shrink-0" />
+              <div className="flex flex-col">
+                <span className="text-zinc-500 text-[10px] uppercase">Academic Track</span>
+                <span className="text-[#10B981] font-semibold">SGPA 7.09 → 7.73</span>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column (50% on desktop) - Interactive 3D Window Card */}
-        <div className="lg:col-span-5 w-full">
-          <div className="relative rounded-2xl bg-[#0F1015] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(255,107,0,0.08)] overflow-hidden transition-all duration-300 hover:border-[#FF6B00]/30">
-            {/* Mac Window Titlebar */}
-            <div className="flex items-center justify-between px-4 py-3 bg-[#14151C] border-b border-white/[0.08]">
-              {/* Traffic Lights */}
-              <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full bg-[#EF4444]/80 inline-block" />
-                <span className="h-3 w-3 rounded-full bg-[#F59E0B]/80 inline-block" />
-                <span className="h-3 w-3 rounded-full bg-[#10B981]/80 inline-block" />
+        {/* Right Column: Interactive 3D Physics Lanyard Credential Badge */}
+        <div className="lg:col-span-5 w-full flex justify-center lg:justify-end">
+          <div className="relative w-full max-w-[430px] rounded-3xl p-2 bg-gradient-to-b from-white/15 via-white/5 to-[#FF6B00]/25 shadow-[0_24px_60px_rgba(0,0,0,0.85),0_0_40px_rgba(255,107,0,0.12)]">
+            <div className="relative rounded-[20px] overflow-hidden bg-[#0C0D12] border border-white/[0.08]">
+              {/* Top Window Status Badge */}
+              <div className="pointer-events-none absolute top-4 inset-x-4 z-10 flex items-center justify-between">
+                <span className="px-3 py-1 rounded-full bg-[#07080A]/80 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-widest text-zinc-200 flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                  <span>ONLINE // 2026</span>
+                </span>
+                <span className="px-3 py-1 rounded-full bg-[#FF6B00]/20 backdrop-blur-md border border-[#FF6B00]/40 text-[10px] font-mono uppercase tracking-widest text-[#FFA043] font-semibold">
+                  {PROFILE.brand}
+                </span>
               </div>
 
-              {/* Tab Switcher */}
-              <div className="flex items-center gap-1 bg-[#090A0D] p-1 rounded-lg border border-white/5 text-[11px] font-mono">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('flashcrush')}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-all ${
-                    activeTab === 'flashcrush'
-                      ? 'bg-[#FF6B00] text-black font-semibold shadow-sm'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  <Zap className="w-3 h-3" />
-                  <span>FlashCrush Studio</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('terminal')}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md transition-all ${
-                    activeTab === 'terminal'
-                      ? 'bg-[#FF6B00] text-black font-semibold shadow-sm'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  <Terminal className="w-3 h-3" />
-                  <span>Telemetry HUD</span>
-                </button>
+              <LanyardCard className="h-[410px] sm:h-[465px]" />
+
+              {/* Clean Footer Strip Below 3D Canvas */}
+              <div className="px-4 py-3 bg-[#0C0D12] border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono uppercase tracking-widest">
+                <span className="text-zinc-300">Drag Card To Swing</span>
+                <span className="px-2 py-0.5 rounded bg-[#FF6B00]/15 border border-[#FF6B00]/30 text-[#FFA043]">
+                  Rapier 3D
+                </span>
               </div>
-
-              {/* Status Dot */}
-              <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-mono text-zinc-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                <span>ONLINE</span>
-              </div>
-            </div>
-
-            {/* Window Body */}
-            <div className="p-6">
-              {activeTab === 'flashcrush' ? (
-                /* Tab 1: FlashCrush Interactive Showcase */
-                <div className="flex flex-col gap-5">
-                  {/* Header info */}
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-base font-semibold text-white">FlashCrush Core</h2>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#FF6B00]/15 text-[#FFA043] border border-[#FF6B00]/30 font-medium">
-                          FLAGSHIP
-                        </span>
-                      </div>
-                      <p className="text-xs text-zinc-400 mt-1">
-                        100% Client-Side File Manipulation &amp; On-Device AI Studio
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Simulated interactive tool selector */}
-                  <div className="flex flex-col gap-2">
-                    <span className="text-[11px] font-mono uppercase text-zinc-400">Select Wasm Pipeline</span>
-                    <div className="grid grid-cols-2 gap-2 text-xs">
-                      {[
-                        { id: 'compression', label: 'PDF Optimizer', desc: 'Wasm native compression' },
-                        { id: 'onnx', label: 'ONNX BG Remover', desc: 'On-device vision model' },
-                        { id: 'ocr', label: 'Tesseract OCR', desc: 'Client text extraction' },
-                        { id: 'convert', label: 'Image Converter', desc: 'Lossless WebP / PNG' },
-                      ].map((tool) => (
-                        <button
-                          key={tool.id}
-                          type="button"
-                          onClick={() => setSelectedTool(tool.id)}
-                          className={`p-2.5 rounded-xl border text-left transition-all ${
-                            selectedTool === tool.id
-                              ? 'bg-[#1C1E26] border-[#FF6B00] text-white shadow-[0_0_15px_rgba(255,107,0,0.15)]'
-                              : 'bg-[#14151C]/60 border-white/5 text-zinc-400 hover:border-white/20'
-                          }`}
-                        >
-                          <div className="font-medium text-xs text-white">{tool.label}</div>
-                          <div className="text-[10px] text-zinc-400 mt-0.5">{tool.desc}</div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Interactive Drop Simulator Box */}
-                  <div className="p-4 rounded-xl border border-dashed border-[#FF6B00]/30 bg-[#FF6B00]/5 flex flex-col items-center justify-center text-center gap-2">
-                    <div className="h-8 w-8 rounded-full bg-[#FF6B00]/20 flex items-center justify-center text-[#FF6B00]">
-                      <Sparkles className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-medium text-zinc-200">
-                        Drop media to test {selectedTool.toUpperCase()} pipeline
-                      </div>
-                      <div className="text-[10px] text-zinc-400 mt-0.5 font-mono">
-                        Instant computation • Zero bytes sent to any remote server
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Telemetry live counters */}
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/[0.08] text-center font-mono">
-                    <div className="p-2 rounded-lg bg-[#14151C] border border-white/5">
-                      <div className="text-[10px] text-zinc-400">Latency</div>
-                      <div className="text-xs font-semibold text-[#10B981] mt-0.5">0.00 ms</div>
-                    </div>
-                    <div className="p-2 rounded-lg bg-[#14151C] border border-white/5">
-                      <div className="text-[10px] text-zinc-400">Tools</div>
-                      <div className="text-xs font-semibold text-[#FF6B00] mt-0.5">17 Active</div>
-                    </div>
-                    <div className="p-2 rounded-lg bg-[#14151C] border border-white/5">
-                      <div className="text-[10px] text-zinc-400">Privacy</div>
-                      <div className="text-xs font-semibold text-white mt-0.5">100% Local</div>
-                    </div>
-                  </div>
-
-                  {/* Launch button */}
-                  <a
-                    href="https://piyush-flash-crush-files.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#1C1E26] hover:bg-[#272935] border border-white/10 text-xs font-mono text-white transition-all group"
-                  >
-                    <span>Open Live Studio</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#FF6B00] group-hover:translate-x-0.5 transition-transform" />
-                  </a>
-                </div>
-              ) : (
-                /* Tab 2: Live Terminal HUD */
-                <div className="flex flex-col gap-4 font-mono text-xs">
-                  {/* Console screen */}
-                  <div className="bg-[#090A0D] p-4 rounded-xl border border-white/5 min-h-[260px] flex flex-col justify-between">
-                    <div className="flex flex-col gap-3">
-                      <div className="text-zinc-500 text-[11px]">
-                        // Piyush Gupta Engineering Telemetry Shell v2.4
-                      </div>
-
-                      {terminalCommands.slice(0, terminalLogIndex + 1).map((item, i) => (
-                        <div key={i} className="flex flex-col gap-1">
-                          <div className="text-[#FF6B00]">{item.cmd}</div>
-                          <div className="text-zinc-300 whitespace-pre-wrap pl-2 border-l border-[#FF6B00]/40 text-[11px] leading-relaxed">
-                            {item.output}
-                          </div>
-                        </div>
-                      ))}
-
-                      {/* Blinking Prompt Cursor */}
-                      <div className="flex items-center gap-1.5 text-zinc-400 mt-1">
-                        <span className="text-[#10B981]">➜</span>
-                        <span className="text-zinc-200">piyush@engine:~$</span>
-                        <span className="inline-block h-3.5 w-2 bg-[#FF6B00] animate-pulse" />
-                      </div>
-                    </div>
-
-                    {/* Interactive quick buttons */}
-                    <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/5 mt-4">
-                      <span className="text-[10px] text-zinc-500">Run:</span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setTerminalLogIndex((prev) => (prev + 1) % terminalCommands.length)
-                        }
-                        className="px-2 py-1 rounded bg-[#14151C] border border-white/10 text-[10px] text-zinc-300 hover:text-[#FF6B00] transition-colors"
-                      >
-                        next command ↵
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setTerminalLogIndex(0)}
-                        className="px-2 py-1 rounded bg-[#14151C] border border-white/10 text-[10px] text-zinc-400 hover:text-white transition-colors"
-                      >
-                        clear
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </div>
       </div>
 
-      {/* 4. Bottom Footer Metadata */}
-      <footer className="relative z-10 w-full max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-white/[0.06] text-xs font-mono text-zinc-400">
-        <div className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B00]" />
-          <span>BSc CS (SYCS) • BNN College, Bhiwandi, Mumbai</span>
-        </div>
-        <div className="flex items-center gap-6">
-          <span>Obsessed with Logic, Performance &amp; Clean UI</span>
-          <a
-            href="#statement"
-            className="text-[#FF6B00] hover:text-[#FFA043] transition-colors flex items-center gap-1"
-          >
-            <span>Scroll to explore</span>
-            <span>&darr;</span>
-          </a>
-        </div>
-      </footer>
+      {/* Bottom Scroll Hint */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 mt-6 border-t border-white/[0.06] text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-400">
+        <span>Scroll down to engage reactive particle field</span>
+        <a
+          href="#about"
+          className="text-[#FF6B00] hover:text-[#FFA043] transition-colors flex items-center gap-1.5"
+        >
+          <span>Scroll Down</span>
+          <span>&darr;</span>
+        </a>
+      </div>
 
-      {/* 5. Mobile Drawer Menu */}
+      {/* Mobile Slide-Out Navigation Drawer */}
       <div
         className={`md:hidden fixed inset-0 z-50 transition-opacity duration-300 ${
           isDrawerOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
@@ -443,18 +247,21 @@ export const Hero: React.FC = () => {
       >
         <div
           onClick={() => setIsDrawerOpen(false)}
-          className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/75 backdrop-blur-sm"
         />
         <div
-          className={`absolute top-0 right-0 h-full w-[80%] max-w-xs bg-[#0F1015] border-l border-white/10 p-8 flex flex-col justify-between transition-transform duration-300 ${
+          className={`absolute top-0 right-0 h-full w-[80%] max-w-xs bg-[#0C0D12] border-l border-white/10 p-8 flex flex-col justify-between transition-transform duration-300 ${
             isDrawerOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
           <div>
             <div className="flex items-center justify-between mb-8">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#FF6B00]">Navigation</span>
+              <span className="text-xs font-mono uppercase tracking-widest text-[#FF6B00]">
+                {PROFILE.brand} // Menu
+              </span>
               <button
                 type="button"
+                aria-label="Close menu"
                 onClick={() => setIsDrawerOpen(false)}
                 className="text-zinc-400 hover:text-white"
               >
@@ -476,13 +283,13 @@ export const Hero: React.FC = () => {
           </div>
 
           <div className="flex flex-col gap-3 pt-6 border-t border-white/10 text-xs font-mono">
-            {socialItems.map((item) => (
+            {PROFILE.socials.slice(0, 3).map((item) => (
               <a
                 key={item.name}
-                href={item.href}
-                target={item.href.startsWith('http') ? '_blank' : undefined}
+                href={item.url}
+                target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 hover:text-white transition-colors"
+                className="text-zinc-400 hover:text-[#FF6B00] transition-colors"
               >
                 {item.name} ↗
               </a>
