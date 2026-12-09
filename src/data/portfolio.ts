@@ -49,6 +49,18 @@ export interface JourneyStage {
   tech: string[];
 }
 
+export interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  issuedOn: string;
+  category: string;
+  previewImage: string;
+  pdfUrl: string;
+  downloadName: string;
+  verifyUrl: string;
+}
+
 export interface TechNode {
   id: string;
   name: string;
@@ -73,6 +85,8 @@ export const PROFILE = {
   phone: '+91 8928867564',
   phoneHref: 'tel:+918928867564',
   photoUrl: '/assets/profile-piyush.jpg',
+  resumeUrl: '/assets/Piyush_Gupta_Resume.pdf',
+  resumeFileName: 'Piyush_Gupta_Resume.pdf',
   sgpa: [
     { sem: 'Sem 1 (FYCS)', score: '7.09' },
     { sem: 'Sem 2 (FYCS)', score: '7.27' },
@@ -460,4 +474,40 @@ export const TECH_LAB_NODES: TechNode[] = [
   { id: 'vite', name: 'Vite 6', category: 'CLOUD & TOOLS', usage: 'Fast HMR & Production Bundling', accent: '#BD34FE', x: 46, y: 83, delay: 0.8 },
   { id: 'github', name: 'Git & GitHub', category: 'CLOUD & TOOLS', usage: 'Source Control & Student Pack', accent: '#F4F4F5', x: 66, y: 82, delay: 0.4 },
   { id: 'aiides', name: 'Windsurf & Qoder', category: 'CLOUD & TOOLS', usage: 'AI-Native Engineering Environments', accent: '#FF6B00', x: 86, y: 80, delay: 1.3 },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'ibm-ai-fundamentals',
+    title: 'Artificial Intelligence Fundamentals',
+    issuer: 'IBM SkillsBuild',
+    issuedOn: 'Feb 21, 2026',
+    category: 'AI & ML Credential',
+    previewImage: '/assets/certificates/ibm-ai-fundamentals-preview.png',
+    pdfUrl: '/assets/certificates/ibm-ai-fundamentals.pdf',
+    downloadName: 'Piyush_Gupta_IBM_AI_Fundamentals.pdf',
+    verifyUrl: 'https://www.credly.com/badges/fab13010-9ab5-4bc5-a4b9-71d39992a685',
+  },
+  {
+    id: 'ibm-problem-solving',
+    title: 'Customer Engagement: Problem Solving & Process Controls',
+    issuer: 'IBM SkillsBuild',
+    issuedOn: 'Feb 12, 2026',
+    category: 'Systems & Process',
+    previewImage: '/assets/certificates/ibm-problem-solving-preview.png',
+    pdfUrl: '/assets/certificates/ibm-problem-solving.pdf',
+    downloadName: 'Piyush_Gupta_IBM_Problem_Solving.pdf',
+    verifyUrl: 'https://www.credly.com/badges/86e5d15b-309c-4982-a0ed-a9b637efcacc',
+  },
+  {
+    id: 'ibm-communication-dynamics',
+    title: 'Customer Engagement: Communication & Personality Dynamics',
+    issuer: 'IBM SkillsBuild',
+    issuedOn: 'Feb 12, 2026',
+    category: 'Communication',
+    previewImage: '/assets/certificates/ibm-communication-dynamics-preview.png',
+    pdfUrl: '/assets/certificates/ibm-communication-dynamics.pdf',
+    downloadName: 'Piyush_Gupta_IBM_Communication_Dynamics.pdf',
+    verifyUrl: 'https://www.credly.com/badges/165e8323-f02e-425b-910f-03ac4b47a3a8',
+  },
 ];

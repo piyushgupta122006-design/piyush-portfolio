@@ -11,12 +11,14 @@ import {
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import LanyardCard from './ui/LanyardCard';
+import ResumeActions from './ui/ResumeActions';
 
 const navItems = [
   { name: 'Home', href: '#hero-main' },
   { name: 'About', href: '#about' },
   { name: 'Projects', href: '#projects' },
   { name: 'Journey', href: '#journey' },
+  { name: 'Certs', href: '#certificates' },
   { name: 'Skills', href: '#skills' },
   { name: 'Contact', href: '#contact' },
 ];
@@ -68,36 +70,47 @@ export const Hero: React.FC = () => {
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-7 text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-300">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-300">
           {navItems.map((item) => (
             <a
               key={item.name}
               href={item.href}
-              className="hover:text-[#FF6B00] transition-colors"
+              className="hover:text-[#FF6B00] transition-colors whitespace-nowrap"
             >
               {item.name}
             </a>
           ))}
         </nav>
 
-        {/* Right Primary CTA */}
-        <div className="hidden md:flex items-center gap-4">
+        {/* Right Sticky Resume + Contact Actions */}
+        <div className="hidden md:flex items-center gap-2.5">
+          <ResumeActions variant="navbar" />
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-[#FF6B00] text-black hover:bg-[#FFA043] transition-all duration-200 shadow-[0_0_20px_rgba(255,107,0,0.3)] hover:shadow-[0_0_28px_rgba(255,107,0,0.5)]"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#FF6B00] text-black hover:bg-[#FFA043] transition-all duration-200 shadow-[0_0_20px_rgba(255,107,0,0.3)] hover:shadow-[0_0_28px_rgba(255,107,0,0.5)] whitespace-nowrap"
           >
             <span>Get In Touch</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        {/* Mobile Drawer Trigger */}
-        <button
-          type="button"
-          aria-label={isDrawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setIsDrawerOpen((prev) => !prev)}
-          className="md:hidden relative z-50 flex items-center justify-center h-10 w-10 text-white focus:outline-none"
-        >
+        {/* Mobile Quick Resume + Drawer Trigger */}
+        <div className="flex lg:hidden items-center gap-2">
+          <a
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="md:hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F4F4F5] text-[#07080A] text-[10px] font-mono font-bold uppercase tracking-wider"
+          >
+            <span>Resume</span>
+            <ArrowUpRight className="w-3 h-3" />
+          </a>
+          <button
+            type="button"
+            aria-label={isDrawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setIsDrawerOpen((prev) => !prev)}
+            className="relative z-50 flex items-center justify-center h-10 w-10 text-white focus:outline-none"
+          >
           <div className="flex flex-col justify-between h-3.5 w-5">
             <span
               className={`h-[2px] w-full bg-white rounded-full transition-transform duration-300 ${
@@ -116,6 +129,7 @@ export const Hero: React.FC = () => {
             />
           </div>
         </button>
+        </div>
       </header>
 
       {/* Main Asymmetric Hero Grid */}
@@ -145,7 +159,7 @@ export const Hero: React.FC = () => {
             Computer Science builder from <strong className="font-medium text-white">Bhiwandi, Maharashtra</strong> crafting zero-latency <strong className="font-medium text-[#FFA043]">WebAssembly</strong> utilities, full-stack academic platforms, and desktop AI telemetry tools.
           </p>
 
-          {/* 3 Video-Style Action Pills */}
+          {/* Primary Hero CTA Row: Projects + Prominent View & Download Resume */}
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="#projects"
@@ -155,19 +169,31 @@ export const Hero: React.FC = () => {
               <ChevronRight className="w-4 h-4" />
             </a>
 
+            <ResumeActions variant="hero" />
+          </div>
+
+          {/* Secondary Quick Section Jump Links */}
+          <div className="flex flex-wrap items-center gap-5 text-xs font-mono text-zinc-400">
             <a
               href="#journey"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#14151C]/90 border border-white/15 hover:border-[#FF6B00]/50 text-xs sm:text-sm font-mono uppercase tracking-wider text-zinc-100 hover:text-[#FFA043] transition-all duration-200 hover:bg-[#1C1E26]"
+              className="inline-flex items-center gap-1.5 hover:text-[#FFA043] transition-colors"
             >
-              <Compass className="w-4 h-4 text-[#FF6B00]" />
+              <Compass className="w-3.5 h-3.5 text-[#FF6B00]" />
               <span>View Developer Journey</span>
+              <span>&rarr;</span>
             </a>
-
+            <a
+              href="#certificates"
+              className="inline-flex items-center gap-1.5 hover:text-[#FFA043] transition-colors"
+            >
+              <span>IBM Certificates Vault</span>
+              <span>&rarr;</span>
+            </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#14151C]/90 border border-white/15 hover:border-white/35 text-xs sm:text-sm font-mono uppercase tracking-wider text-zinc-200 hover:text-white transition-all duration-200"
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
             >
-              <Mail className="w-4 h-4 text-zinc-400" />
+              <Mail className="w-3.5 h-3.5 text-zinc-400" />
               <span>Initialize Contact</span>
             </a>
           </div>
@@ -241,7 +267,7 @@ export const Hero: React.FC = () => {
 
       {/* Mobile Slide-Out Navigation Drawer */}
       <div
-        className={`md:hidden fixed inset-0 z-50 transition-opacity duration-300 ${
+        className={`lg:hidden fixed inset-0 z-50 transition-opacity duration-300 ${
           isDrawerOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >

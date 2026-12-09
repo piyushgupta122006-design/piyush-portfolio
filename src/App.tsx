@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import AboutSection from './components/sections/AboutSection';
 import ProjectsSection from './components/sections/ProjectsSection';
 import JourneySection from './components/sections/JourneySection';
+import CertificatesSection from './components/sections/CertificatesSection';
 import TechLabSection from './components/sections/TechLabSection';
 import ContactSection from './components/sections/ContactSection';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
@@ -22,6 +23,7 @@ export const App: React.FC = () => {
         <AboutSection />
         <ProjectsSection />
         <JourneySection />
+        <CertificatesSection />
         <TechLabSection />
         <ContactSection />
       </main>

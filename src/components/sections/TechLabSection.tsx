@@ -140,7 +140,7 @@ export const TechLabSection: React.FC = () => {
               <div className="flex items-center gap-3 mb-3">
                 <span className="h-2 w-2 rounded-full bg-[#FF6B00] animate-pulse" />
                 <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#FF6B00] font-semibold">
-                  04 // Interactive Constellation &bull; No Cards
+                  05 // Interactive Constellation &bull; No Cards
                 </span>
               </div>
               <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">

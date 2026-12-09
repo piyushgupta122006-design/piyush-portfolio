@@ -16,6 +16,7 @@ import {
   Globe,
 } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
+import ResumeActions from '../ui/ResumeActions';
 
 const renderSocialIcon = (name: string) => {
   switch (name) {
@@ -101,7 +102,7 @@ export const ContactSection: React.FC = () => {
           <div className="flex items-center gap-3 mb-3">
             <span className="h-2 w-2 rounded-full bg-[#FF6B00] animate-pulse" />
             <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#FF6B00] font-semibold">
-              05 // Initiate Collaboration
+              06 // Initiate Collaboration
             </span>
           </div>
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white">
@@ -219,6 +220,14 @@ export const ContactSection: React.FC = () => {
                     </a>
                   ))}
                 </div>
+              </div>
+
+              {/* Resume View & Download inside Direct Channel */}
+              <div className="pt-4 border-t border-white/[0.08]">
+                <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400 mb-3">
+                  Curriculum Vitae (PDF)
+                </div>
+                <ResumeActions variant="compact" />
               </div>
             </div>
           </div>
