@@ -115,14 +115,13 @@ export const ProjectsSection: React.FC = () => {
     return PROJECTS.filter((p) => p.categoryTags.includes(activeCategory));
   }, [activeCategory]);
 
-  const spotlightProject =
+  const spotlightProjects =
     activeCategory === 'ALL'
-      ? filteredProjects.find((p) => p.spotlight)
-      : undefined;
+      ? filteredProjects.filter((p) => p.spotlight)
+      : [];
 
-  const gridProjects = spotlightProject
-    ? filteredProjects.filter((p) => p.id !== spotlightProject.id)
-    : filteredProjects;
+  const spotlightIds = new Set(spotlightProjects.map((p) => p.id));
+  const gridProjects = filteredProjects.filter((p) => !spotlightIds.has(p.id));
 
   return (
     <section
@@ -131,24 +130,24 @@ export const ProjectsSection: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto">
         {/* Header & Filter Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/[0.08] mb-10">
-          <div>
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-8 border-b border-white/[0.08] mb-10">
+          <div className="min-w-0">
             <div className="flex items-center gap-3 mb-3">
               <span className="h-2 w-2 rounded-full bg-[#FF6B00] animate-pulse" />
               <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#FF6B00] font-semibold">
-                02 // Authentic Portfolio &bull; 5 Engineering Builds
+                02 // Authentic Portfolio &bull; {PROJECTS.length} Engineering Builds
               </span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">
               Featured Projects
             </h2>
-            <p className="text-sm sm:text-base text-zinc-400 font-light mt-2 max-w-2xl">
+            <p className="text-sm sm:text-base text-zinc-400 font-light mt-2 max-w-xl">
               Production web platforms, zero-upload WebAssembly suites, desktop telemetry AI, and cognitive behavioral analytics.
             </p>
           </div>
 
           {/* Category Filter Tabs matching reference video */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap xl:flex-nowrap items-center gap-2 shrink-0">
             {PROJECT_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
               const label = category === 'ALL' ? `ALL WORK (${PROJECTS.length})` : category;
@@ -157,7 +156,7 @@ export const ProjectsSection: React.FC = () => {
                   key={category}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`px-3.5 py-2 rounded-xl text-[11px] font-mono uppercase tracking-wider transition-all border ${
+                  className={`px-3 py-2 rounded-xl text-[11px] font-mono uppercase tracking-wider whitespace-nowrap transition-all border ${
                     isActive
                       ? 'bg-[#FF6B00] text-black border-[#FF6B00] font-bold shadow-[0_0_20px_rgba(255,107,0,0.3)]'
                       : 'bg-[#0C0D12] text-zinc-300 border-white/10 hover:border-[#FF6B00]/40 hover:text-white'
@@ -170,9 +169,12 @@ export const ProjectsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Full-Width Spotlight Project (#01 FlashCrush when viewing ALL WORK) */}
-        {spotlightProject && (
-          <article className="mb-8 rounded-3xl bg-[#0C0D12] border border-[#FF6B00]/25 hover:border-[#FF6B00]/50 p-6 sm:p-8 transition-all duration-300 shadow-[0_20px_60px_rgba(0,0,0,0.75)]">
+        {/* Full-Width Spotlight Projects (#01 FlashCrush & #02 KavachScan when viewing ALL WORK) */}
+        {spotlightProjects.map((spotlightProject) => (
+          <article
+            key={spotlightProject.id}
+            className="mb-8 rounded-3xl bg-[#0C0D12] border border-[#FF6B00]/25 hover:border-[#FF6B00]/50 p-6 sm:p-8 transition-all duration-300 shadow-[0_20px_60px_rgba(0,0,0,0.75)]"
+          >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <div className="lg:col-span-6">
                 <ProjectPreviewMedia project={spotlightProject} tall />
@@ -238,7 +240,7 @@ export const ProjectsSection: React.FC = () => {
               </div>
             </div>
           </article>
-        )}
+        ))}
 
         {/* 2-Column Projects Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">

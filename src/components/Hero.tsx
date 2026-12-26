@@ -156,7 +156,7 @@ export const Hero: React.FC = () => {
           </div>
 
           <p className="max-w-xl text-base sm:text-lg font-light text-zinc-300 leading-relaxed">
-            Computer Science builder from <strong className="font-medium text-white">Bhiwandi, Maharashtra</strong> crafting zero-latency <strong className="font-medium text-[#FFA043]">WebAssembly</strong> utilities, full-stack academic platforms, and desktop AI telemetry tools.
+            Computer Science builder from <strong className="font-medium text-white">Bhiwandi, Maharashtra</strong> crafting zero-latency <strong className="font-medium text-[#FFA043]">WebAssembly</strong> utilities, full-stack security &amp; academic platforms, and desktop AI telemetry tools.
           </p>
 
           {/* Primary Hero CTA Row: Projects + Prominent View & Download Resume */}

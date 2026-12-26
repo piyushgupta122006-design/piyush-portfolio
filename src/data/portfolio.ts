@@ -134,7 +134,7 @@ export const ABOUT_PILLARS = [
     tag: 'FULL-STACK PLATFORMS',
     title: 'Production Web Systems',
     description:
-      'Building scalable React, TypeScript, and Firebase applications deployed on Vercel — co-shipping BNN CS Study Hub for 107+ peers across 4 semesters.',
+      'Building scalable React, TypeScript, FastAPI, Docker, and Firebase apps on Vercel & Render — shipping KavachScan (40/40 tests) and co-shipping Study Hub for 107+ peers.',
   },
   {
     num: '03',
@@ -183,8 +183,36 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/piyushgupta122006-design/flash-crush-files',
   },
   {
-    id: 'studyhub',
+    id: 'kavachscan',
     num: '02',
+    title: 'KavachScan',
+    subtitle: 'Pre-Click Fraud & Malware Triage • UPI QR, URL & APK Static Analyzer',
+    categoryTags: ['AI & SYSTEMS', 'FULL-STACK'],
+    primaryTag: 'SECURITY & SYSTEMS',
+    year: '2026',
+    statusLabel: 'FLAGSHIP LIVE BUILD',
+    spotlight: true,
+    image: '/assets/projects/kavachscan-ui-latest.png',
+    imageFrameStyle: 'raw-bezel',
+    description:
+      'Pre-click Indian scam & malware risk triage platform combining UPI QR/intent forensics, URL phishing/redirect/SSRF inspection (top-30 Indian brands + WHOIS), and zero-extraction Android APK static analysis (manifest + DEX) under a unified 0–100 JSON risk schema.',
+    highlights: [
+      'Dual-mode cloud architecture: local SQLite or stateless Render mode with browser localStorage & X-Kavach-Stateless',
+      'Built-in hardening: SSRF IP/redirect guard (10 hops), ZIP-bomb & streaming APK caps, proxy-aware rate limiter',
+      'Offline Demo Replay Mode with 6 Indian scam presets for 0ms cold-start walkthroughs & 40/40 passing unit tests',
+    ],
+    metrics: [
+      { label: 'Test Suite', value: '40/40 Pass' },
+      { label: 'Scanners', value: '3 Engines' },
+      { label: 'Demo Presets', value: '6 Offline' },
+    ],
+    techStack: ['FastAPI', 'React 19', 'Vite', 'Docker', 'pyaxmlparser', 'httpx', 'rapidfuzz', 'Vercel', 'Render'],
+    liveUrl: 'https://kavachscan.vercel.app',
+    githubUrl: 'https://github.com/piyushgupta122006-design/KavachScan',
+  },
+  {
+    id: 'studyhub',
+    num: '03',
     title: 'BNN CS Study Hub',
     subtitle: 'Academic Portal & Digital Vault • 107+ Active CS Students',
     categoryTags: ['FULL-STACK'],
@@ -211,7 +239,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'kairo-ai',
-    num: '03',
+    num: '04',
     title: 'Kairo AI Assistant',
     subtitle: 'Desktop-First System Telemetry & Intelligent Assistant',
     categoryTags: ['AI & SYSTEMS'],
@@ -243,7 +271,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'stresssense',
-    num: '04',
+    num: '05',
     title: 'StressSense',
     subtitle: 'Digital Well-Being Mirror • Typing & Cognitive Load Estimator',
     categoryTags: ['AI & SYSTEMS', 'FULL-STACK'],
@@ -269,7 +297,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'quickqr',
-    num: '05',
+    num: '06',
     title: 'Quick QR Generator',
     subtitle: 'Instant Vector SVG / PNG Client-Side QR Studio',
     categoryTags: ['UTILITIES', 'ON-DEVICE & WASM'],
@@ -433,24 +461,24 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     id: 'stage-06',
     stageNum: 'STAGE 06',
     period: 'CURRENT FRONTIER',
-    shortTitle: 'Kairo AI Desktop & Engineering Roles',
-    category: 'ACTIVE R&D & PRODUCTION CAREERS',
-    title: 'Building Kairo AI Assistant & Full-Stack Mastery',
+    shortTitle: 'KavachScan v1.0 & Kairo AI Desktop',
+    category: 'SECURITY, R&D & PRODUCTION CAREERS',
+    title: 'Shipping KavachScan v1.0.0 & Building Kairo AI',
     institution: 'Independent Engineering • BNN CS SYCS',
     location: 'Bhiwandi / Mumbai Metropolitan Region',
     summary:
-      'Currently building Kairo AI Assistant (Python 77.8%, TypeScript 18.8%) to deliver real-time laptop CPU/RAM health diagnostics, reminders, and contextual Q&A while seeking high-impact SWE & AI internships.',
+      'Shipped KavachScan v1.0.0 (FastAPI, Docker, Vercel, Render — 40/40 unit tests) for pre-click Indian UPI QR, phishing URL, and APK static risk triage, while actively engineering Kairo AI Assistant (Python 77.8%, TypeScript 18.8%) and seeking SWE & AI roles.',
     highlights: [
+      'Deployed KavachScan v1.0.0 with dual-mode cloud/stateless design, SSRF guard, and 40/40 unit tests',
       'Architecting Kairo AI as a private-repo desktop-first telemetry & AI assistant',
-      'Combining interactive 3D WebGL (Three.js + Rapier) with production web interfaces',
-      'Open to SWE / Full-Stack / AI Systems internships and impactful builds',
+      'Open to SWE / Full-Stack / AI Systems internships and high-impact builds',
     ],
     metrics: [
-      { label: 'Current Year', value: 'SYCS (2nd Yr)' },
+      { label: 'KavachScan', value: '40/40 Tests' },
       { label: 'Kairo Core', value: 'Python 77.8%' },
       { label: 'Availability', value: 'Open Roles' },
     ],
-    tech: ['Python', 'TypeScript', 'Three.js', 'Rapier Physics', 'Desktop AI', 'AI IDEs'],
+    tech: ['FastAPI', 'Docker', 'Python', 'TypeScript', 'Three.js', 'Rapier Physics'],
   },
 ];
 

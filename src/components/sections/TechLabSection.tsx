@@ -147,7 +147,7 @@ export const TechLabSection: React.FC = () => {
                 Technology Lab
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 font-light mt-2 max-w-2xl">
-                Dynamic floating constellation of production technologies powering FlashCrush, Study Hub, StressSense, and Kairo AI.
+                Dynamic floating constellation of production technologies powering FlashCrush, KavachScan, Study Hub, StressSense, and Kairo AI.
               </p>
             </div>
 
