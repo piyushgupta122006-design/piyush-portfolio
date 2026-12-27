@@ -199,7 +199,7 @@ export const PROJECTS: ProjectItem[] = [
     highlights: [
       'Dual-mode cloud architecture: local SQLite or stateless Render mode with browser localStorage & X-Kavach-Stateless',
       'Built-in hardening: SSRF IP/redirect guard (10 hops), ZIP-bomb & streaming APK caps, proxy-aware rate limiter',
-      'Offline Demo Replay Mode with 6 Indian scam presets for 0ms cold-start walkthroughs & 40/40 passing unit tests',
+      'Offline Demo Replay Mode with 6 Indian scam presets for 0ms cold-start walkthroughs',
     ],
     metrics: [
       { label: 'Test Suite', value: '40/40 Pass' },
